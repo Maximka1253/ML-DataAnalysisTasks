@@ -4,7 +4,7 @@ import numpy as np
 
 def checkmask(image_path, model_path="vgg19_masks_classification.keras"):
     model = tf.keras.models.load_model(model_path)
-    # Преобразуем изображение к размеру входного слоя
+    # Получаем размер входного слоя нейросети и преобразуем изображение к нему
     height, width = model.input_shape[1:3]
 
     image = Image.open(image_path).convert("RGB")
